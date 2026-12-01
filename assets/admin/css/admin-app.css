@@ -1,0 +1,214 @@
+/* Overrides leves — não quebrar o layout DexignZone/Motoristas */
+:root {
+  --bs-primary: #337ab7;
+  --ppa-blue: #337ab7;
+  --ppa-green: #1e7e34;
+  --ppa-warn: #b06000;
+  --ppa-danger: #c5221f;
+}
+
+.auth-wrapper { min-height: 100vh; background: #f8f9fa; }
+.auth-info { background: linear-gradient(180deg, #e8f1f8 0%, #f8f9fa 100%); min-height: 100vh; }
+
+.main-block {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
+.page-title { font-size: 1.25rem; margin: 0; }
+.page-subtitle { color: #6c757d; font-size: .9rem; margin: .25rem 0 0; }
+.btn-new-user,
+.btn-primary {
+  background: #337ab7 !important;
+  border-color: #337ab7 !important;
+}
+.filters-section { margin-bottom: 1rem; }
+.filter-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.filter-group { min-width: 160px; }
+.filter-label { display: block; font-size: .8rem; color: #666; margin-bottom: .25rem; }
+.filter-input, .filter-select {
+  width: 100%;
+  padding: .4rem .6rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+}
+.table-section { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td {
+  padding: .7rem .75rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: .9rem;
+  vertical-align: middle;
+}
+.data-table th { background: #f8f9fa; font-weight: 600; white-space: nowrap; }
+.data-table td.actions-cell { white-space: nowrap; min-width: 140px; }
+
+.status-badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.status-active { background: #e6f4ea; color: #137333; }
+.status-inactive { background: #fce8e6; color: #c5221f; }
+.status-warn { background: #fef7e0; color: #b06000; }
+.status-neutral { background: #eef1f4; color: #5f6368; }
+
+/* Ícones SVG do menu — herdam stroke do tema no mm-active */
+.deznav .metismenu > li > a .menu-icon svg {
+  display: block;
+}
+.deznav .metismenu > li > a .menu-icon svg path {
+  stroke: #96A0AF;
+}
+.deznav .metismenu > li:hover > a .menu-icon svg path,
+.deznav .metismenu > li:focus > a .menu-icon svg path {
+  stroke: var(--bs-primary);
+}
+
+/* Botões de ação compactos (evita cavalamento) */
+.action-btns {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .35rem;
+}
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 .55rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: #f3f5f7;
+  color: #445;
+  font-size: .78rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.btn-action i { font-size: .85rem; }
+.btn-action:hover { filter: brightness(.97); }
+.btn-action.is-success { background: #e6f4ea; color: #137333; border-color: #c6e6cf; }
+.btn-action.is-warning { background: #fef7e0; color: #b06000; border-color: #f5e4a8; }
+.btn-action.is-danger { background: #fce8e6; color: #c5221f; border-color: #f5c6c2; }
+.btn-action.is-info { background: #e8f1f8; color: #337ab7; border-color: #c5daf0; }
+.btn-action.is-muted { background: #f1f3f5; color: #5f6368; border-color: #dde1e6; }
+.btn-action.is-outline {
+  background: #fff;
+  border-color: #d0d7de;
+  color: #445;
+}
+
+/* Cards de estatística */
+.stat-card {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  height: 100%;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.stat-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.stat-card-label { font-size: .8rem; color: #6c757d; margin-bottom: .15rem; }
+.stat-card-value { font-size: 1.55rem; font-weight: 700; line-height: 1.1; color: #1f2a37; }
+.tone-blue .stat-card-icon { background: #e8f1f8; color: #337ab7; }
+.tone-green .stat-card-icon { background: #e6f4ea; color: #137333; }
+.tone-warn .stat-card-icon { background: #fef7e0; color: #b06000; }
+.tone-red .stat-card-icon { background: #fce8e6; color: #c5221f; }
+.tone-purple .stat-card-icon { background: #f3e8ff; color: #7c3aed; }
+
+.chart-card {
+  background: #fff;
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  height: 100%;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.chart-card h6 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin: 0 0 .75rem;
+}
+
+/* Mapa POI */
+.poi-map {
+  width: 100%;
+  height: 240px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #eef2f6;
+  z-index: 1;
+}
+.poi-map-lg { height: 320px; }
+.map-hint {
+  font-size: .78rem;
+  color: #6c757d;
+  margin-top: .4rem;
+}
+.coord-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.offcanvas-end { width: min(440px, 100vw); }
+.offcanvas-end.wide-canvas { width: min(520px, 100vw); }
+
+.item-meta {
+  color: #6c757d;
+  font-size: .78rem;
+}
+.cell-stack { display: flex; flex-direction: column; gap: .15rem; }
+.cell-title { font-weight: 600; color: #1f2a37; }
+
+/* SweetAlert2 — alinhado ao tema Carris */
+.ppa-swal {
+  border-radius: 12px !important;
+  font-family: inherit !important;
+}
+.ppa-swal .swal2-title {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  color: #1f2a37 !important;
+}
+.ppa-swal .swal2-html-container {
+  font-size: .95rem !important;
+  color: #5f6368 !important;
+}
+.ppa-swal .swal2-styled.swal2-confirm,
+.ppa-swal .swal2-styled.swal2-cancel {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  padding: .55rem 1.1rem !important;
+}
+.swal2-toast.ppa-swal {
+  border-radius: 8px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.12) !important;
+}
+
+/* SweetAlert por cima do header DexignZone */
+.swal2-container {
+  z-index: 200000 !important;
+}

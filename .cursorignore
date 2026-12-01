@@ -1,0 +1,35 @@
+# --- Dependências e lockfiles ---
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+yarn.lock
+
+# --- Segredos e ambiente ---
+.env
+.env.*
+!.env.example
+
+# --- Cache, logs e artefactos ---
+var/
+storage/
+*.log
+.phpunit.result.cache
+cache/
+
+# --- Dados e ficheiros grandes (evitar indexar CSVs/binários) ---
+data/
+
+# --- Backups e temporários ---
+*.backup
+*.bak
+*.tmp 
+*~
+index.php.backup
+
+# --- IDE / ferramentas ---
+.vscode/
+.idea/
+pull.sh
+
+docs/api/

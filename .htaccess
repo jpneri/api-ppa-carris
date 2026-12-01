@@ -1,0 +1,56 @@
+Options -Indexes
+RewriteEngine On
+
+# Bloquear acesso HTTP a arquivos/diretórios sensíveis
+<FilesMatch "(?i)^(\.env.*|composer\.(json|lock)|.*\.(sql|log|bak|backup|ini))$">
+    Require all denied
+</FilesMatch>
+RewriteRule (^|/)\.(env|git)(/|$) - [F,L]
+RewriteRule ^(storage|database|doc|docs_api|scripts)(/|$) - [F,L]
+
+# Se a API estiver num subdiretório (ex: exemplo.com/api-ppa-carris/), descomente e ajuste:
+# RewriteBase /api-ppa-carris/
+
+# Bloquear .env e variantes
+<FilesMatch "(?i)^\.(env|env\..+)$">
+  Require all denied
+</FilesMatch>
+
+# Bloquear acesso HTTP à pasta .git
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# Erros: não exibir no browser (segurança), apenas registar
+php_flag display_errors Off
+php_flag display_startup_errors Off
+php_value error_reporting "E_ALL"
+php_flag log_errors On
+
+# Configurações de memória e tempo
+php_value memory_limit 256M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# CORS
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+Header always set Access-Control-Max-Age "3600"
+
+# OPTIONS (preflight) → index.php com 200
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ index.php [R=200,L]
+
+# Ficheiros e diretórios existentes: servir diretamente
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*)$ - [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*)$ - [L]
+
+# Raiz → redirect para /api/
+RewriteRule ^$ /api/ [R=301,L]
+
+# Demais pedidos → index.php (front controller)
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+<IfModule mime_module>
+</IfModule>
